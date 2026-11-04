@@ -45,8 +45,25 @@ Les deux modèles reposent sur des architectures CNN séquentielles optimisées 
 | **Fonction d'Activation Finale** | Softmax | Softmax |
 | **Format du Tenseur** | `(1, 150, 150, 3)` | `(1, 32, 32, 3)` |
 
-<!-- PLACEHOLDER IMAGE 3 : Schéma d'architecture du modèle CNN -->
-![Architecture du CNN](assets/cnn_architecture.png)
+```mermaid
+flowchart LR
+    A["📷 Image d'Entrée<br/>(150x150x3)"] --> B["🔲 Conv2D + ReLU<br/>Extraction de Features"]
+    B --> C["📉 MaxPooling2D<br/>Réduction Spatiale"]
+    C --> D["🔲 Conv2D + ReLU<br/>Features Complexes"]
+    D --> E["📉 MaxPooling2D<br/>Réduction Spatiale"]
+    E --> F["Flatten / GlobalPool<br/>Vectorisation"]
+    F --> G["🧠 Dense + Dropout<br/>Couches Entièrement Connectées"]
+    G --> H["🎯 Softmax<br/>5 Classes / Probabilités"]
+
+    style A fill:#2d3436,stroke:#dfe6e9,stroke-width:2px,color:#fff
+    style B fill:#0984e3,stroke:#74b9ff,stroke-width:1px,color:#fff
+    style C fill:#6c5ce7,stroke:#a29bfe,stroke-width:1px,color:#fff
+    style D fill:#0984e3,stroke:#74b9ff,stroke-width:1px,color:#fff
+    style E fill:#6c5ce7,stroke:#a29bfe,stroke-width:1px,color:#fff
+    style F fill:#e17055,stroke:#fab1a0,stroke-width:1px,color:#fff
+    style G fill:#d63031,stroke:#ff7675,stroke-width:1px,color:#fff
+    style H fill:#00b894,stroke:#55efc4,stroke-width:2px,color:#fff
+```
 *Figure 3 : Schéma conceptuel du pipeline convolutif et des couches de pooling.*
 
 ---

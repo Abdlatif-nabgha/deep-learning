@@ -1,2 +1,6 @@
 .venv/
 model/
+.env
+bin
+lib/
+/include
